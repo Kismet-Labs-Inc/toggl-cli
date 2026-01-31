@@ -2,7 +2,7 @@
 
 A lightweight Toggl Track CLI wrapper with local caching, optimized for free plan rate limits (30 requests/hour).
 
-## Setup
+## Setup (standalone)
 
 1. Clone this repo:
    ```bash
@@ -14,9 +14,60 @@ A lightweight Toggl Track CLI wrapper with local caching, optimized for free pla
    ```bash
    cp .env.example .env
    ```
-   Edit `.env` and set your token (find it at https://track.toggl.com/profile → API Token).
+   Edit `.env` and set your token (find it at https://track.toggl.com/profile → API Token) and workspace ID (from your Toggl URL: `track.toggl.com/<workspace_id>/...`).
 
-3. Set your workspace ID in `.env` (find it in your Toggl URL: `track.toggl.com/<workspace_id>/...`).
+3. Run:
+   ```bash
+   ./toggl.sh current
+   ```
+
+## Setup (OpenClaw Agent Skill)
+
+If you're running [OpenClaw](https://github.com/openclaw/openclaw), you can install this as an agent skill so your AI agent can track time for you.
+
+### Option 1: Workspace install (per-agent)
+
+Unzip the `.skill` file into your workspace's `skills/` directory:
+
+```bash
+cd ~/.openclaw/workspace
+mkdir -p skills
+unzip /path/to/toggl-track.skill -d skills/
+```
+
+This creates `skills/toggl-track/` with the `SKILL.md` and scripts.
+
+### Option 2: Managed install (all agents)
+
+Install into `~/.openclaw/skills/` to make it available to all agents on the machine:
+
+```bash
+mkdir -p ~/.openclaw/skills
+unzip /path/to/toggl-track.skill -d ~/.openclaw/skills/
+```
+
+### Option 3: Clone directly into skills
+
+```bash
+cd ~/.openclaw/workspace
+mkdir -p skills/toggl-track
+cp /path/to/toggl-cli/toggl.sh skills/toggl-track/scripts/toggl.sh
+cp /path/to/toggl-cli/toggl-track/SKILL.md skills/toggl-track/SKILL.md
+```
+
+### After installing
+
+1. Add your credentials — create `scripts/.env` inside the skill folder:
+   ```bash
+   cp skills/toggl-track/scripts/.env.example skills/toggl-track/scripts/.env
+   ```
+   Edit the `.env` with your API token and workspace ID.
+
+2. The skill loads on the next new session. Your agent can now respond to commands like:
+   - "Start tracking a meeting for Kii"
+   - "What am I tracking?"
+   - "Log 2 hours on Infrastructure yesterday"
+   - "How much time this week?"
 
 ## Usage
 
